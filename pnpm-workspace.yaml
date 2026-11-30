@@ -1,2 +1,16 @@
+# Supply-chain baseline: https://github.com/cteic/foundry/blob/dev/docs/install-policy.md
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - "@cteic/*"
+minimumReleaseAgeStrict: true
+strictDepBuilds: true
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+engineStrict: true
+# pnpm 12 otherwise writes a second YAML document into pnpm-lock.yaml,
+# which GitHub's dependency graph and Dependabot read as zero dependencies.
+pmOnFail: ignore
 allowBuilds:
+  # postinstall checks that the platform binary from @esbuild/* is present and
+  # fetches it if the optional dependency was skipped. Used by tsx and Vitest.
   esbuild: true
