@@ -11,8 +11,8 @@
     "build": "tsc -p tsconfig.build.json",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "dev": "tsx src/cli.ts",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --write . --ignore-path node_modules/@cteic/prettier-config/prettierignore --ignore-path .prettierignore",
+    "format:check": "prettier --check . --ignore-path node_modules/@cteic/prettier-config/prettierignore --ignore-path .prettierignore",
     "lint": "eslint .",
     "market-data:stx": "tsx src/record-market-data-cli.ts",
     "start": "node dist/cli.js",
@@ -30,13 +30,16 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
+    "@cteic/eslint-config": "^3.0.1",
+    "@cteic/prettier-config": "^1.1.1",
+    "@cteic/tsconfig": "^1.0.2",
+    "@cteic/vitest-config": "^1.0.2",
     "@types/node": "^24.10.1",
-    "eslint": "^9.39.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
     "prettier": "^3.6.2",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.48.0",
-    "vitest": "^4.0.14"
+    "vitest": "^5.1.2"
   }
 }

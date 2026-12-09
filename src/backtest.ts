@@ -185,7 +185,7 @@ function runBacktest(
   const trades: SimulatedTrade[] = [];
   const values: number[] = [options.initialCash];
   let feesPaid = 0;
-  let halted = false;
+  let isHalted = false;
   let maximumDrawdown = 0;
   let peakValue = options.initialCash;
 
@@ -206,7 +206,7 @@ function runBacktest(
     maximumDrawdown = Math.max(maximumDrawdown, drawdown);
 
     if (drawdown >= options.maximumDrawdown) {
-      halted = true;
+      isHalted = true;
 
       if (portfolio.asset > 0) {
         const quantity = portfolio.asset;
@@ -228,7 +228,7 @@ function runBacktest(
       }
     }
 
-    if (!halted) {
+    if (!isHalted) {
       const shortWindow = prices
         .slice(index - options.shortWindowSize + 1, index + 1)
         .map(({ price }) => price);
@@ -320,7 +320,7 @@ function runBacktest(
     excessReturn: totalReturn - benchmarkReturn,
     feesPaid,
     finalValue,
-    halted,
+    halted: isHalted,
     initialValue: options.initialCash,
     maximumDrawdown,
     totalReturn,

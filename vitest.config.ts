@@ -1,9 +1,3 @@
-import { defineConfig } from "vitest/config";
+import { createVitestConfig } from "@cteic/vitest-config";
 
-export default defineConfig({
-  test: {
-    coverage: {
-      reporter: ["text", "html"],
-    },
-  },
-});
+export default createVitestConfig();
