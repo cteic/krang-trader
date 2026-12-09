@@ -1,15 +1,15 @@
-import "dotenv/config";
+import 'dotenv/config';
 
-import { loadConfig } from "./config.js";
-import { RecallClient } from "./recall-client.js";
+import { loadConfig } from './config.js';
+import { RecallClient } from './recall-client.js';
 
 const COMMANDS = {
-  portfolio: "portfolio",
-  profile: "profile",
+  portfolio: 'portfolio',
+  profile: 'profile',
 } as const;
 
 function printUsage(): void {
-  console.log("Usage: pnpm dev -- <profile|portfolio>");
+  console.log('Usage: pnpm dev -- <profile|portfolio>');
 }
 
 async function main(): Promise<void> {
@@ -23,15 +23,13 @@ async function main(): Promise<void> {
 
   const client = new RecallClient(loadConfig());
   const result =
-    command === COMMANDS.profile
-      ? await client.getProfile()
-      : await client.getPortfolio();
+    command === COMMANDS.profile ? await client.getProfile() : await client.getPortfolio();
 
   console.log(JSON.stringify(result, null, 2));
 }
 
 main().catch((error: unknown) => {
-  const message = error instanceof Error ? error.message : "Unexpected error";
+  const message = error instanceof Error ? error.message : 'Unexpected error';
   console.error(message);
   process.exitCode = 1;
 });
