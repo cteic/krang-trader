@@ -1,7 +1,7 @@
 # Supply-chain baseline: https://github.com/cteic/foundry/blob/dev/docs/install-policy.md
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
-  - "@cteic/*"
+  - '@cteic/*'
 minimumReleaseAgeStrict: true
 strictDepBuilds: true
 trustPolicy: no-downgrade

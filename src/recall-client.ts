@@ -1,4 +1,4 @@
-import type { TraderConfig } from "./config.js";
+import type { TraderConfig } from './config.js';
 
 type Fetcher = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -7,7 +7,7 @@ function defaultFetch(input: string, init?: RequestInit): Promise<Response> {
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return typeof value === 'object' && value !== null;
 }
 
 function getErrorMessage(body: unknown): string | undefined {
@@ -15,11 +15,11 @@ function getErrorMessage(body: unknown): string | undefined {
     return undefined;
   }
 
-  if (typeof body.message === "string") {
+  if (typeof body.message === 'string') {
     return body.message;
   }
 
-  return typeof body.error === "string" ? body.error : undefined;
+  return typeof body.error === 'string' ? body.error : undefined;
 }
 
 class RecallClient {
@@ -32,29 +32,27 @@ class RecallClient {
   }
 
   async getProfile(): Promise<unknown> {
-    return this.request("/api/agent/profile");
+    return this.request('/api/agent/profile');
   }
 
   async getPortfolio(): Promise<unknown> {
-    return this.request("/api/agent/portfolio");
+    return this.request('/api/agent/portfolio');
   }
 
   private async request(path: string): Promise<unknown> {
     const response = await this.fetcher(`${this.config.apiUrl}${path}`, {
       headers: {
         Authorization: `Bearer ${this.config.apiKey}`,
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
-      method: "GET",
+      method: 'GET',
     });
 
     const body: unknown = await response.json();
 
     if (!response.ok) {
       const detail = getErrorMessage(body) ?? response.statusText;
-      throw new Error(
-        `Recall request failed (${String(response.status)}): ${detail}`,
-      );
+      throw new Error(`Recall request failed (${String(response.status)}): ${detail}`);
     }
 
     return body;
