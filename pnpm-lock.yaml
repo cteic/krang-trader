@@ -16,16 +16,16 @@ importers:
         version: 4.6.7
     devDependencies:
       '@cteic/eslint-config':
-        specifier: ^3.0.1
+        specifier: 3.0.1
         version: 3.0.1(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
       '@cteic/prettier-config':
-        specifier: ^1.1.1
+        specifier: 1.1.1
         version: 1.1.1(prettier@3.9.10)(supports-color@7.2.0)
       '@cteic/tsconfig':
-        specifier: ^1.0.2
+        specifier: 1.0.2
         version: 1.0.2(typescript@5.9.3)
       '@cteic/vitest-config':
-        specifier: ^1.0.2
+        specifier: 1.0.2
         version: 1.0.2(@vitest/coverage-v8@5.1.2)(vitest@5.1.2)
       '@types/node':
         specifier: ^24.10.1
