@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    uses: cteic/foundry/.github/workflows/checks.yml@5fb07ddb5374ecebad5e2aeece6a0f04ea423cfc # dev, 2026-11-26
+    with:
+      build-command: pnpm build
