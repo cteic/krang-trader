@@ -70,6 +70,26 @@ describe('runBacktest', () => {
     expect(result.trades.at(-1)?.reason).toContain('liquidating');
   });
 
+  it('measures buy-and-hold from the first bar the strategy can trade', () => {
+    const result = runBacktest(createSeries([50, 60, 70, 80, 90, 95, 98, 100, 105, 110, 115, 120]));
+
+    expect(result.benchmarkReturn).toBeCloseTo(0.2, 10);
+    expect(result.excessReturn).toBeCloseTo(result.totalReturn - 0.2, 10);
+  });
+
+  it('fills each order at the close that produced its signal', () => {
+    const series = createSeries([100, 100, 101, 101, 102, 103, 105, 108, 111, 114, 117, 120]);
+    const result = runBacktest(series);
+
+    expect(result.trades.length).toBeGreaterThan(0);
+
+    for (const trade of result.trades) {
+      const signalPoint = series.find(({ timestamp }) => timestamp === trade.timestamp);
+
+      expect(signalPoint?.price).toBe(trade.price);
+    }
+  });
+
   it('rejects window settings that cannot form a baseline', () => {
     expect(() =>
       runBacktest(createSeries([100, 101, 102, 103, 104, 105, 106, 107, 108, 109]), {

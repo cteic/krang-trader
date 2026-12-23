@@ -156,10 +156,11 @@ function runBacktest(
     throw new Error('Price series is too short for the configured windows');
   }
 
-  const firstPoint = prices[0];
+  const firstTradableIndex = options.longWindowSize - 1;
+  const firstTradablePoint = prices[firstTradableIndex];
   const finalPoint = prices.at(-1);
 
-  if (!firstPoint || !finalPoint) {
+  if (!firstTradablePoint || !finalPoint) {
     throw new Error('Price series cannot be empty');
   }
 
@@ -171,7 +172,7 @@ function runBacktest(
   let maximumDrawdown = 0;
   let peakValue = options.initialCash;
 
-  for (let index = options.longWindowSize - 1; index < prices.length; index += 1) {
+  for (let index = firstTradableIndex; index < prices.length; index += 1) {
     const point = prices[index];
 
     if (!point) {
@@ -277,7 +278,7 @@ function runBacktest(
 
   const finalValue = portfolioValue(portfolio, finalPoint.price);
   const totalReturn = finalValue / options.initialCash - 1;
-  const benchmarkReturn = finalPoint.price / firstPoint.price - 1;
+  const benchmarkReturn = finalPoint.price / firstTradablePoint.price - 1;
 
   return {
     benchmarkReturn,
