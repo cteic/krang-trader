@@ -2,6 +2,8 @@ import type { TraderConfig } from './config.js';
 
 type Fetcher = (input: string, init?: RequestInit) => Promise<Response>;
 
+const REQUEST_TIMEOUT_MS = 20_000;
+
 function defaultFetch(input: string, init?: RequestInit): Promise<Response> {
   return fetch(input, init);
 }
@@ -22,6 +24,20 @@ function getErrorMessage(body: unknown): string | undefined {
   return typeof body.error === 'string' ? body.error : undefined;
 }
 
+function isTimeout(error: unknown): boolean {
+  return error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
+}
+
+function parseJson(text: string): unknown {
+  try {
+    const parsed: unknown = JSON.parse(text);
+
+    return parsed;
+  } catch {
+    return undefined;
+  }
+}
+
 class RecallClient {
   private readonly config: TraderConfig;
   private readonly fetcher: Fetcher;
@@ -40,22 +56,41 @@ class RecallClient {
   }
 
   private async request(path: string): Promise<unknown> {
-    const response = await this.fetcher(`${this.config.apiUrl}${path}`, {
-      headers: {
-        Authorization: `Bearer ${this.config.apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      method: 'GET',
-    });
-
-    const body: unknown = await response.json();
+    const response = await this.send(path);
+    const body = parseJson(await response.text());
 
     if (!response.ok) {
       const detail = getErrorMessage(body) ?? response.statusText;
       throw new Error(`Recall request failed (${String(response.status)}): ${detail}`);
     }
 
+    if (body === undefined) {
+      throw new Error('Recall returned a response that is not JSON');
+    }
+
     return body;
+  }
+
+  private async send(path: string): Promise<Response> {
+    try {
+      return await this.fetcher(`${this.config.apiUrl}${path}`, {
+        headers: {
+          Authorization: `Bearer ${this.config.apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        method: 'GET',
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+    } catch (error: unknown) {
+      if (isTimeout(error)) {
+        throw new Error(
+          `Recall request timed out after ${String(REQUEST_TIMEOUT_MS / 1_000)} seconds`,
+          { cause: error }
+        );
+      }
+
+      throw error;
+    }
   }
 }
 
