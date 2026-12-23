@@ -25,7 +25,7 @@ Krang Trader currently exposes read-only commands. The client refuses to connect
 Requirements:
 
 - Node.js 20 or newer
-- pnpm 11
+- pnpm 12.23 or newer
 - A Recall agent API key
 
 ```sh
@@ -98,8 +98,8 @@ liquidated when the market moved through its drawdown threshold.
 | Metric                       |        Result |
 | ---------------------------- | ------------: |
 | Strategy return              |        42.90% |
-| STX buy-and-hold return      |       117.65% |
-| Excess return                | -74.74 points |
+| STX buy-and-hold return      |       131.25% |
+| Excess return                | -88.35 points |
 | Maximum drawdown             |        12.50% |
 | Simulated trades             |            21 |
 | Simulated fees               |        $40.61 |
@@ -111,6 +111,15 @@ only provide one execution price per day. The simulator liquidates at the next
 observed close rather than pretending it could fill at a price that was never
 available to it. The weak relative return and late exit are findings to improve,
 not results to hide.
+
+Two method choices affect how to read these numbers:
+
+- The strategy needs eight closes before it can decide, so its first possible
+  trade is on the eighth candle. Buy-and-hold is measured from that same
+  candle, 7 August in the STX run, so both returns cover the same window.
+- Each order fills at the same daily close that produced its signal. A real
+  order could only fill after that close, at a different price, so the
+  simulated fills are optimistic by up to one day's move.
 
 ## Evaluation plan
 
@@ -150,7 +159,7 @@ than a favourable result selected after the fact.
 | Metric                   |  Result |
 | ------------------------ | ------: |
 | Strategy return          |  -1.05% |
-| Buy-and-hold return      |  26.00% |
+| Buy-and-hold return      |  20.00% |
 | Maximum drawdown         |  11.11% |
 | Period volatility        |   1.39% |
 | Simulated trades         |      21 |

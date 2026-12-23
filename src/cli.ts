@@ -9,7 +9,7 @@ const COMMANDS = {
 } as const;
 
 function printUsage(): void {
-  console.log('Usage: pnpm dev -- <profile|portfolio>');
+  console.log('Usage: pnpm dev <profile|portfolio>');
 }
 
 async function main(): Promise<void> {
